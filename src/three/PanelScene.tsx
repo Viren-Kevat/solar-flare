@@ -114,18 +114,18 @@ function Module() {
               <meshPhysicalMaterial
                 color="#cfe9ff"
                 transparent
-                opacity={0.22}
+                opacity={0.14}
                 roughness={0.04}
                 metalness={0.1}
                 clearcoat={1}
-                envMapIntensity={2.2}
+                envMapIntensity={1.3}
               />
             </mesh>
           )}
           {(L.key === 'eva1' || L.key === 'eva2') && (
             <mesh>
               <planeGeometry args={[W, H]} />
-              <meshStandardMaterial color="#e9f4ff" transparent opacity={0.12} side={THREE.DoubleSide} depthWrite={false} />
+              <meshStandardMaterial color="#cce1f2" transparent opacity={0.06} side={THREE.DoubleSide} depthWrite={false} />
             </mesh>
           )}
           {L.key === 'cells' && (
@@ -224,10 +224,16 @@ function CameraRig() {
   const { camera, size } = useThree();
   useFrame((_, dt) => {
     const mobile = size.width < 900;
-    camera.position.z = damp(camera.position.z, mobile ? 9.5 : 7.2, 3, dt);
-    camera.position.x = damp(camera.position.x, mobile ? 0 : -1.4, 3, dt);
-    camera.position.y = damp(camera.position.y, mobile ? 1.6 : 0.9, 3, dt);
-    camera.lookAt(mobile ? 0 : -1.4, mobile ? 0.6 : 0, 0);
+    const cam = camera as THREE.PerspectiveCamera;
+    // On narrow screens, back the camera off until the module (plus margin) fits the viewport width.
+    const tanHalf = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
+    const fitZ = 1.9 / (tanHalf * (size.width / size.height));
+    const z = mobile ? Math.max(9.5, fitZ) : 7.2;
+    cam.position.z = damp(cam.position.z, z, 3, dt);
+    cam.position.x = damp(cam.position.x, mobile ? 0 : -1.4, 3, dt);
+    cam.position.y = damp(cam.position.y, mobile ? z * 0.1 : 0.9, 3, dt);
+    // mobile: aim just under the module's centre so it sits mid-way between the heading and the step card
+    cam.lookAt(mobile ? 0 : -1.4, mobile ? 0.05 : 0, 0);
   });
   return null;
 }

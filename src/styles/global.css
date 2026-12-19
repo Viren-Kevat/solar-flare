@@ -2454,17 +2454,37 @@ p {
   .tech__stat {
     display: none;
   }
+  .tech__overlay {
+    padding-top: 92px;
+    padding-bottom: 20px;
+  }
+  .tech__heading .section-tag {
+    margin-bottom: 14px;
+  }
   .tech__steps {
-    background: rgba(3, 13, 31, 0.85);
-    border-radius: 20px;
-    padding: 18px 18px 18px 30px;
+    background: rgba(3, 13, 31, 0.78);
+    border-radius: 18px;
+    padding: 14px 16px 14px 28px;
     border: 1px solid var(--line-dark);
-    backdrop-filter: blur(8px);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
   }
   .tech__progress {
-    left: 14px;
-    top: 22px;
-    bottom: 22px;
+    left: 13px;
+    top: 18px;
+    bottom: 18px;
+  }
+  .tech__step-k {
+    font-size: 11px;
+  }
+  .tech__step-body h3 {
+    font-size: 17px;
+    margin-top: 6px;
+  }
+  .tech__step-body p {
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 6px;
   }
   .tech__step:not(.is-active) {
     display: none;
