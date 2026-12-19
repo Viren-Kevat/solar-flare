@@ -7,6 +7,7 @@ import { motion, isMobile } from './store';
 import { photonFragment, photonVertex } from './shaders';
 import SolarPanelMesh from './SolarPanelMesh';
 import Sun from './Sun';
+import { haptic } from '../hooks/haptic';
 
 const damp = THREE.MathUtils.damp;
 
@@ -36,7 +37,11 @@ function Photons({ count }: { count: number }) {
     () => ({ uTime: { value: 0 }, uSize: { value: 9 }, uColor: { value: new THREE.Color('#ffd76a') } }),
     [],
   );
-  useFrame((s) => (uniforms.uTime.value = s.clock.elapsedTime));
+  useFrame((_, dt) => {
+    // photons stream faster while the sun is flaring
+    uniforms.uTime.value += dt * (1 + motion.flare * 5);
+    uniforms.uSize.value = 9 + motion.flare * 7;
+  });
   return (
     <points geometry={geometry}>
       <shaderMaterial
@@ -65,7 +70,7 @@ function PanelRing({ count = 9, radius = 4.2 }) {
 
   useFrame((state, dt) => {
     const t = state.clock.elapsedTime;
-    if (ring.current) ring.current.rotation.y += dt * 0.08;
+    if (ring.current) ring.current.rotation.y += dt * (0.08 + motion.spin);
     panels.current.forEach((p, i) => {
       if (!p) return;
       const it = items[i];
@@ -95,8 +100,14 @@ function PanelRing({ count = 9, radius = 4.2 }) {
 
 function Rig() {
   const group = useRef<THREE.Group>(null);
+  const bright = useRef(1);
   const { camera, size } = useThree();
   useFrame((_, dt) => {
+    // decay touch-driven spin and tap flare
+    motion.spin *= Math.exp(-dt * 1.4);
+    motion.flare = Math.max(0, motion.flare - dt * 0.7);
+    bright.current = 1 + motion.flare * 0.9;
+
     const mobile = size.width < 768;
     const p = motion.hero;
     const baseZ = mobile ? 13 : 10;
@@ -115,7 +126,14 @@ function Rig() {
   });
   return (
     <group ref={group} position={[2.6, -6, 0]}>
-      <Sun />
+      <Sun
+        bright={bright}
+        onTap={() => {
+          motion.flare = 1;
+          motion.spin += 1.6;
+          haptic(12);
+        }}
+      />
       <PanelRing />
       <Photons count={isMobile() ? 500 : 1400} />
     </group>

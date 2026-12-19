@@ -3,6 +3,7 @@ import { gsap } from 'gsap';
 import { SectionTag, SplitWords, Btn } from './ui';
 import { IconLeaf, IconChart, IconBolt, IconShield } from './Icons';
 import { scrollToTarget } from '../hooks/useSmoothScroll';
+import { haptic } from '../hooks/haptic';
 
 type Mode = 'home' | 'business';
 
@@ -74,6 +75,11 @@ export default function Calculator() {
     };
   }, [bill, cfg, mode]);
 
+  // tick each time the recommended system size changes while dragging the slider
+  useEffect(() => {
+    haptic(5);
+  }, [r.kw]);
+
   const aKw = useAnimatedNumber(r.kw);
   const aSave = useAnimatedNumber(r.yearlySave);
   const aPay = useAnimatedNumber(r.payback);
@@ -112,6 +118,7 @@ export default function Calculator() {
   }, []);
 
   const switchMode = (m: Mode) => {
+    haptic();
     setMode(m);
     setBill(CFG[m].def);
   };

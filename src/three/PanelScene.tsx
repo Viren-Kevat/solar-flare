@@ -99,7 +99,7 @@ function Module() {
       const rx = lerp(-1.05, -0.35, smoothstep(p, 0.15, 0.4)) + smoothstep(p, 0.7, 1) * 0.15;
       const ry = lerp(0.0, 0.75, smoothstep(p, 0.2, 0.45)) - smoothstep(p, 0.55, 0.9) * 1.05;
       group.current.rotation.x = damp(group.current.rotation.x, rx + motion.mouseY * 0.05, 3, dt);
-      group.current.rotation.y = damp(group.current.rotation.y, ry + motion.mouseX * 0.08, 3, dt);
+      group.current.rotation.y = damp(group.current.rotation.y, ry + motion.mouseX * 0.08 + motion.panelDrag, 3, dt);
       group.current.position.y = Math.sin(t * 0.8) * 0.05;
     }
   });

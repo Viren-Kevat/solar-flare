@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { SectionTag, Btn, Sunburst } from './ui';
+import { haptic } from '../hooks/haptic';
 
 type Status = 'idle' | 'sending' | 'sent';
 
@@ -54,7 +55,7 @@ export default function Contact() {
 
       <div className="container contact__grid">
         <div className="contact__copy">
-          <SectionTag index="07" light>
+          <SectionTag index="08" light>
             Get started
           </SectionTag>
           <h2 className="contact__title display display--light">
@@ -109,7 +110,10 @@ export default function Contact() {
                     aria-checked={type === t}
                     key={t}
                     className={`chip ${type === t ? 'is-active' : ''}`}
-                    onClick={() => setType(t)}
+                    onClick={() => {
+                      haptic();
+                      setType(t);
+                    }}
                   >
                     {t}
                   </button>

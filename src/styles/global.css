@@ -1777,6 +1777,369 @@ p {
 }
 
 /* =========================================================
+   Touch interactions (shared)
+   ========================================================= */
+.hero__canvas,
+.tech__canvas,
+.roof__stage {
+  touch-action: pan-y; /* horizontal drags rotate the 3D, vertical swipes still scroll */
+}
+.touch-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(2, 10, 24, 0.45);
+  border: 1px solid var(--line-dark);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+.touch-hint__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sun);
+  animation: hintPulse 1.6s ease-in-out infinite;
+}
+@keyframes hintPulse {
+  50% {
+    transform: scale(1.8);
+    opacity: 0.4;
+  }
+}
+.hero__hint {
+  position: absolute;
+  z-index: 2;
+  right: calc(var(--gutter) + 6vw);
+  top: 22vh;
+  opacity: 0;
+}
+.tech__hint {
+  position: absolute;
+  right: 0;
+  top: clamp(96px, 14vh, 140px);
+}
+/* image frames lean with scroll velocity (see useScrollSkew) */
+.svc-card__media,
+.process__photo,
+.manifesto__pill {
+  transform: skewY(var(--skew, 0deg));
+}
+
+/* =========================================================
+   Roof designer (WebGL)
+   ========================================================= */
+.roof {
+  position: relative;
+  padding: clamp(90px, 14vh, 160px) 0;
+  background: var(--night);
+  color: var(--white);
+  overflow: hidden;
+}
+.roof::before {
+  content: '';
+  position: absolute;
+  width: 60vw;
+  height: 60vw;
+  right: -20vw;
+  top: -25vw;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(4, 108, 192, 0.35), transparent 65%);
+  pointer-events: none;
+}
+.roof__head {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: end;
+  margin-bottom: clamp(36px, 6vh, 64px);
+}
+.roof__intro {
+  max-width: 420px;
+  color: rgba(255, 255, 255, 0.72);
+}
+.roof__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr);
+  gap: 20px;
+}
+.roof__stage {
+  position: relative;
+  min-height: 560px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line-dark);
+  background: #0b2b57;
+}
+.roof__stage canvas {
+  display: block;
+}
+.roof__fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+.roof__hint {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+}
+.roof__alert {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  background: var(--sun);
+  animation: stepIn 0.5s var(--ease-out);
+}
+.roof__time {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px 12px 12px;
+  border-radius: 18px;
+  background: rgba(2, 10, 24, 0.6);
+  border: 1px solid var(--line-dark);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.roof__play {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--sun);
+  color: var(--ink);
+  transition: transform 0.3s var(--ease-out);
+}
+.roof__play:active {
+  transform: scale(0.92);
+}
+.roof__tri {
+  width: 0;
+  height: 0;
+  margin-left: 3px;
+  border-left: 12px solid var(--ink);
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+}
+.roof__pause {
+  width: 12px;
+  height: 14px;
+  border-left: 4px solid var(--ink);
+  border-right: 4px solid var(--ink);
+}
+.roof__slider {
+  flex: 1;
+  min-width: 0;
+}
+.roof__slider-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: rgba(255, 255, 255, 0.85);
+}
+.roof__slider-head span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--f-cond);
+  font-size: 18px;
+  color: var(--white);
+}
+.roof__slider-head span:last-child {
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+.roof__sun-ic {
+  width: 18px;
+  height: 18px;
+  color: var(--sun);
+}
+.range--sun {
+  background: linear-gradient(90deg, var(--sun), var(--sun) var(--p), rgba(255, 255, 255, 0.18) var(--p));
+}
+.range--sun::-webkit-slider-thumb {
+  border-color: var(--blue);
+  background: var(--sun);
+}
+.range--sun::-moz-range-thumb {
+  border-color: var(--blue);
+  background: var(--sun);
+}
+.roof__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: clamp(20px, 2.6vw, 32px);
+  border-radius: var(--radius);
+  background: radial-gradient(120% 90% at 100% 0%, rgba(4, 108, 192, 0.45) 0%, #061633 50%, var(--night) 100%);
+  border: 1px solid var(--line-dark);
+}
+.roof__k {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+.roof__ic {
+  width: 15px;
+  height: 15px;
+  color: var(--sun);
+}
+.roof__count {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.roof__stepper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.roof__stepper button {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  font-size: 20px;
+  line-height: 1;
+  border: 1px solid var(--line-dark);
+  background: rgba(255, 255, 255, 0.05);
+  transition: background-color 0.25s, transform 0.25s var(--ease-out);
+}
+.roof__stepper button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.14);
+}
+.roof__stepper button:active:not(:disabled) {
+  transform: scale(0.9);
+}
+.roof__stepper button:disabled {
+  opacity: 0.35;
+}
+.roof__stepper strong {
+  min-width: 64px;
+  text-align: center;
+  font-family: var(--f-cond);
+  font-size: 34px;
+  line-height: 1;
+}
+.roof__stepper small {
+  font-size: 0.5em;
+  color: rgba(255, 255, 255, 0.5);
+}
+.roof__size p {
+  font-family: var(--f-cond);
+  font-weight: 700;
+  font-size: clamp(3.2rem, 5vw, 4.6rem);
+  line-height: 0.95;
+  margin-top: 4px;
+}
+.roof__size small {
+  font-size: 0.38em;
+  color: var(--sun);
+}
+.roof__live-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+.roof__live-head strong {
+  font-family: var(--f-cond);
+  font-size: 24px;
+}
+.roof__bar {
+  height: 8px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+.roof__bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--green), var(--sun));
+  transition: width 0.4s var(--ease-out);
+}
+.roof__stats {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--line-dark);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.roof__stats > div {
+  background: rgba(3, 14, 34, 0.92);
+  padding: 14px;
+}
+.roof__stats dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+.roof__stats dd {
+  margin: 4px 0 0;
+  font-family: var(--f-cond);
+  font-weight: 700;
+  font-size: 22px;
+}
+.roof__stats dd.is-warn {
+  color: var(--sun);
+}
+.roof__actions {
+  display: flex;
+  gap: 10px;
+}
+.roof__actions .btn {
+  flex: 1;
+}
+.roof__actions .btn__label {
+  flex: 1;
+  justify-content: center;
+}
+
+/* =========================================================
    Projects (horizontal, dark)
    ========================================================= */
 .projects {
@@ -2542,6 +2905,25 @@ p {
     align-self: center;
   }
 
+  .roof__head,
+  .roof__grid {
+    grid-template-columns: 1fr;
+  }
+  .roof__stage {
+    min-height: 0;
+    height: min(72vh, 560px);
+  }
+  .hero__hint {
+    right: auto;
+    left: 50%;
+    top: 96px;
+    transform: translateX(-50%);
+  }
+  .tech__hint {
+    position: static;
+    justify-self: center;
+    margin-top: 10px;
+  }
   .contact__horizon {
     width: 260vw;
     top: 72%;
@@ -2609,6 +2991,21 @@ p {
   }
   .footer__top {
     grid-template-columns: 1fr 1fr;
+  }
+  .roof__time {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    padding: 10px 12px 10px 10px;
+  }
+  .roof__hint {
+    top: 10px;
+    left: 10px;
+  }
+  .roof__alert {
+    top: 46px;
+    left: 10px;
+    right: auto;
   }
   .process__item {
     grid-template-columns: 52px 1fr;

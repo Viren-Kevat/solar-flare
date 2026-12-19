@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { motion } from '../three/store';
 import { useInView } from '../hooks/useInView';
+import { useHorizontalDrag } from '../hooks/useHorizontalDrag';
 import { scrollToTarget } from '../hooks/useSmoothScroll';
 import { Btn } from './ui';
 
@@ -9,7 +10,19 @@ const HeroScene = lazy(() => import('../three/HeroScene'));
 
 export default function Hero({ ready }: { ready: boolean }) {
   const root = useRef<HTMLElement>(null);
+  const canvasWrap = useRef<HTMLDivElement>(null);
   const inView = useInView(root, '0px');
+
+  // drag sideways to spin the panel ring (vertical swipes still scroll the page)
+  useHorizontalDrag(
+    canvasWrap,
+    (dx) => {
+      motion.spin = Math.max(-4, Math.min(4, motion.spin + dx * 0.012));
+    },
+    (v) => {
+      motion.spin = Math.max(-4, Math.min(4, motion.spin + v * 1.5));
+    },
+  );
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -37,14 +50,14 @@ export default function Hero({ ready }: { ready: boolean }) {
         .fromTo('.hero__line .sw__i', { yPercent: 115 }, { yPercent: 0, duration: 1.4, stagger: 0.08 }, 0.35)
         .fromTo('.hero__script', { opacity: 0, x: -30, rotate: -6 }, { opacity: 1, x: 0, rotate: -6, duration: 1.4 }, 0.9)
         .fromTo('.hero__bottom > *', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1.2, stagger: 0.1 }, 1)
-        .fromTo('.hero__scroll', { opacity: 0 }, { opacity: 1, duration: 1 }, 1.5);
+        .fromTo('.hero__scroll, .hero__hint', { opacity: 0 }, { opacity: 1, duration: 1 }, 1.5);
     }, root);
     return () => ctx.revert();
   }, [ready]);
 
   return (
     <section id="top" className="hero" ref={root}>
-      <div className="hero__canvas">
+      <div className="hero__canvas" ref={canvasWrap}>
         <Suspense fallback={null}>
           <HeroScene active={inView} />
         </Suspense>
@@ -110,6 +123,10 @@ export default function Hero({ ready }: { ready: boolean }) {
           </ul>
         </div>
       </div>
+
+      <p className="hero__hint touch-hint" aria-hidden="true">
+        <span className="touch-hint__dot" /> Drag to spin · Tap the sun
+      </p>
 
       <div className="hero__scroll" aria-hidden="true">
         <span>Scroll to explore</span>

@@ -7,10 +7,12 @@ type Props = {
   /** 0 = dim ember, 1 = full brightness, >1 = flare. Defaults to 1. */
   bright?: MutableRefObject<number>;
   light?: boolean;
+  /** Makes the sun tappable (an invisible, slightly larger hit sphere). */
+  onTap?: () => void;
 };
 
 /** Procedural sun: noise surface + logo-style sunburst + glow billboards. */
-export default function Sun({ bright, light = true }: Props) {
+export default function Sun({ bright, light = true, onTap }: Props) {
   const billboard = useRef<THREE.Group>(null);
   const lamp = useRef<THREE.PointLight>(null);
   const u = useMemo(
@@ -40,6 +42,19 @@ export default function Sun({ bright, light = true }: Props) {
 
   return (
     <group>
+      {onTap && (
+        <mesh
+          onClick={(e) => {
+            e.stopPropagation();
+            onTap();
+          }}
+          onPointerOver={() => (document.body.style.cursor = 'pointer')}
+          onPointerOut={() => (document.body.style.cursor = '')}
+        >
+          <sphereGeometry args={[1.9, 16, 16]} />
+          <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+        </mesh>
+      )}
       <mesh>
         <sphereGeometry args={[1.15, 96, 96]} />
         <shaderMaterial uniforms={u.sun} vertexShader={sunVertex} fragmentShader={sunFragment} />

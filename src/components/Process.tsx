@@ -68,7 +68,7 @@ export default function Process() {
     <section id="process" className="process section--light" ref={root}>
       <div className="container process__grid">
         <div className="process__aside">
-          <SectionTag index="06">How it works</SectionTag>
+          <SectionTag index="07">How it works</SectionTag>
           <h2 className="process__title display">
             <SplitWords text="Four steps to" />
             <br />

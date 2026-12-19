@@ -36,16 +36,21 @@ Frontend only. There is no backend, and the contact form only simulates a submit
 | 03 | Technology | `components/Technology.tsx`, `three/PanelScene.tsx` | Pinned 3D panel: photons rain in, the six layers separate, the cells glow, and energy flows out. |
 | – | Stats | `components/Stats.tsx` | Animated counters on brand blue. |
 | 04 | Savings calculator | `components/Calculator.tsx` | Home/Business toggle and bill slider. Shows system size, savings, payback, a 25-year chart and CO₂ saved. |
-| 05 | Projects | `components/Projects.tsx` | Horizontal scroll on desktop, swipe carousel on mobile. |
-| 06 | Process | `components/Process.tsx` | Four-step timeline whose line draws in as you scroll. |
-| 07 | Contact | `components/Contact.tsx` | Horizon-arc backdrop (taken from the business card design) and a form with floating labels. |
+| 05 | Roof designer | `components/RoofDesigner.tsx`, `three/RoofScene.tsx`, `three/roofModel.ts` | Tap the roof to place panels, move the sun across the day, see tree shading and live kW, yearly units and savings. |
+| 06 | Projects | `components/Projects.tsx` | Horizontal scroll on desktop (cards tilt in 3D), swipe carousel on mobile. |
+| 07 | Process | `components/Process.tsx` | Four-step timeline whose line draws in as you scroll. |
+| 08 | Contact | `components/Contact.tsx` | Horizon-arc backdrop (taken from the business card design) and a form with floating labels. |
 | – | Footer | `components/Footer.tsx` | Giant wordmark and links. |
 
 Shared pieces:
 
 - `components/ui.tsx`: `Logo`, `Btn` (cut-corner button), `SplitWords`, `SectionTag`, `Sunburst`, `Arrow`
 - `components/Icons.tsx`: line icons drawn in the style of the brand's icon set
-- `components/Cursor.tsx`: sparkle trail behind the normal cursor (desktop only)
+- `components/Cursor.tsx`: sparkle trail behind the mouse or a finger swipe, with a burst on tap
+- `hooks/useHorizontalDrag.ts`: sideways drag on the 3D scenes without blocking vertical scroll
+- `hooks/useDeviceTilt.ts`: gyroscope parallax on phones (iOS asks permission on the first tap)
+- `hooks/useScrollSkew.ts`: image frames lean with scroll speed
+- `hooks/haptic.ts`: light vibration on taps (Android)
 - `hooks/useSmoothScroll.ts`: Lenis + ScrollTrigger setup and `scrollToTarget()`
 - `hooks/useInView.ts`: pauses each WebGL canvas while it's off-screen
 - `three/store.ts`: shared mutable state (scroll progress, mouse position) read by the 3D render loops

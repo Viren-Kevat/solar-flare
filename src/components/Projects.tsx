@@ -58,6 +58,22 @@ export default function Projects() {
         if (root.current) root.current.style.height = '';
       };
     });
+    // 3D tilt: each card turns towards the viewport centre as it travels (desktop scroll or mobile swipe)
+    const frames = gsap.utils.toArray<HTMLElement>('.proj-card__media', root.current);
+    let visible = false;
+    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
+    if (root.current) io.observe(root.current);
+    const tilt = () => {
+      if (!visible) return;
+      const vw = window.innerWidth;
+      frames.forEach((f) => {
+        const r = f.getBoundingClientRect();
+        const d = gsap.utils.clamp(-1, 1, (r.left + r.width / 2 - vw / 2) / (vw * 0.6));
+        f.style.transform = `perspective(1000px) rotateY(${(-d * 16).toFixed(2)}deg) scale(${(1 - Math.abs(d) * 0.06).toFixed(3)}) skewY(var(--skew, 0deg))`;
+      });
+    };
+    gsap.ticker.add(tilt);
+
     const ctx = gsap.context(() => {
       gsap.fromTo(
         '.proj-card',
@@ -66,6 +82,8 @@ export default function Projects() {
       );
     }, root);
     return () => {
+      gsap.ticker.remove(tilt);
+      io.disconnect();
       mm.revert();
       ctx.revert();
     };
@@ -76,7 +94,7 @@ export default function Projects() {
       <div className="projects__sticky">
         <div className="projects__track" ref={track}>
           <div className="projects__intro">
-            <SectionTag index="05" light>
+            <SectionTag index="06" light>
               Selected work
             </SectionTag>
             <h2 className="display display--light">

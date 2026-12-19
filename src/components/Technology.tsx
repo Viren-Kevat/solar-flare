@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { motion } from '../three/store';
 import { useInView } from '../hooks/useInView';
+import { useHorizontalDrag } from '../hooks/useHorizontalDrag';
 import { SectionTag } from './ui';
 
 const PanelScene = lazy(() => import('../three/PanelScene'));
@@ -39,6 +40,19 @@ export default function Technology() {
   const inView = useInView(stage, '100px');
   const [step, setStep] = useState(0);
   const bar = useRef<HTMLSpanElement>(null);
+  const canvasWrap = useRef<HTMLDivElement>(null);
+
+  // drag sideways to turn the module; it springs back when released
+  useHorizontalDrag(
+    canvasWrap,
+    (dx) => {
+      gsap.killTweensOf(motion, 'panelDrag');
+      motion.panelDrag = Math.max(-1.4, Math.min(1.4, motion.panelDrag + dx * 0.01));
+    },
+    () => {
+      gsap.to(motion, { panelDrag: 0, duration: 1.8, ease: 'elastic.out(1, 0.5)', delay: 0.6 });
+    },
+  );
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -69,7 +83,7 @@ export default function Technology() {
   return (
     <section id="technology" className="tech" ref={root}>
       <div className="tech__sticky" ref={stage}>
-        <div className="tech__canvas">
+        <div className="tech__canvas" ref={canvasWrap}>
           <Suspense fallback={null}>
             <PanelScene active={inView} />
           </Suspense>
@@ -103,6 +117,10 @@ export default function Technology() {
               ))}
             </ol>
           </div>
+
+          <p className="tech__hint touch-hint" aria-hidden="true">
+            <span className="touch-hint__dot" /> Drag to rotate
+          </p>
 
           <div className="tech__stat" aria-live="polite">
             <span key={step} className="tech__stat-val">

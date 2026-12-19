@@ -1,4 +1,5 @@
 import { Fragment, ReactNode } from 'react';
+import { haptic } from '../hooks/haptic';
 
 /* ---------- Brand logo (artwork exported from the official logo PDF) ----------
    light: full colour for white backgrounds
@@ -48,7 +49,11 @@ type BtnProps = {
   onClick?: (e: React.MouseEvent<HTMLElement>) => void;
 };
 
-export function Btn({ label, variant = 'sun', size, block, loading, href, type = 'button', className = '', ...rest }: BtnProps) {
+export function Btn({ label, variant = 'sun', size, block, loading, href, type = 'button', className = '', onClick, ...rest }: BtnProps) {
+  const handleClick = (e: React.MouseEvent<HTMLElement>) => {
+    haptic();
+    onClick?.(e);
+  };
   const cls = ['btn', `btn--${variant}`, size === 'sm' && 'btn--sm', block && 'btn--block', className]
     .filter(Boolean)
     .join(' ');
@@ -73,12 +78,12 @@ export function Btn({ label, variant = 'sun', size, block, loading, href, type =
   );
   if (href)
     return (
-      <a href={href} className={cls} onClick={rest.onClick} tabIndex={rest.tabIndex}>
+      <a href={href} className={cls} onClick={handleClick} tabIndex={rest.tabIndex}>
         {inner}
       </a>
     );
   return (
-    <button type={type} className={cls} {...rest}>
+    <button type={type} className={cls} onClick={handleClick} {...rest}>
       {inner}
     </button>
   );

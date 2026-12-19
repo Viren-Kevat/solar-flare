@@ -2,6 +2,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useSmoothScroll } from './hooks/useSmoothScroll';
+import { useDeviceTilt } from './hooks/useDeviceTilt';
+import { useScrollSkew } from './hooks/useScrollSkew';
 import Loader from './components/Loader';
 import Cursor from './components/Cursor';
 import Nav from './components/Nav';
@@ -12,6 +14,7 @@ import Services from './components/Services';
 import Technology from './components/Technology';
 import Stats from './components/Stats';
 import Calculator from './components/Calculator';
+import RoofDesigner from './components/RoofDesigner';
 import Projects from './components/Projects';
 import Process from './components/Process';
 import Contact from './components/Contact';
@@ -23,6 +26,8 @@ export default function App() {
   const onLoaded = useCallback(() => setReady(true), []);
   const onLoaderExit = useCallback(() => setLoaderGone(true), []);
   useSmoothScroll(ready);
+  useDeviceTilt();
+  useScrollSkew();
 
   useEffect(() => {
     // Images load lazily and change layout heights; keep trigger positions accurate.
@@ -56,6 +61,7 @@ export default function App() {
         <Technology />
         <Stats />
         <Calculator />
+        <RoofDesigner />
         <Projects />
         <Process />
         <Contact />

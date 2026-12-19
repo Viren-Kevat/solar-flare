@@ -5,14 +5,15 @@ type Particle = { x: number; y: number; vx: number; vy: number; life: number; ma
 /* brand palette: yellow-led sparkle with blue, green and white flecks */
 const COLORS = ['#FFEC3D', '#FFEC3D', '#FFEC3D', '#046CC0', '#00BE62', '#FFFFFF'];
 
-/** Keeps the native cursor and adds a fading sparkle trail behind it (desktop pointers only). */
+/** Keeps the native cursor and adds a fading sparkle trail behind the mouse or a finger swipe. Taps burst. */
 export default function Cursor() {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const [enabled] = useState(() => typeof window !== 'undefined' && window.matchMedia('(pointer: fine)').matches);
+  const [enabled] = useState(
+    () => typeof window !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  );
 
   useEffect(() => {
     if (!enabled || !canvas.current) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const cv = canvas.current;
     const ctx = cv.getContext('2d')!;
@@ -48,19 +49,32 @@ export default function Cursor() {
       if (particles.length > 240) particles.splice(0, particles.length - 240);
     };
 
-    const move = (e: PointerEvent) => {
+    const trail = (x: number, y: number) => {
       if (lastX >= 0) {
-        const d = Math.hypot(e.clientX - lastX, e.clientY - lastY);
+        const d = Math.hypot(x - lastX, y - lastY);
         const n = Math.min(4, Math.floor(d / 8));
         for (let i = 0; i < n; i++) {
           const t = (i + 1) / (n + 1);
-          emit(lastX + (e.clientX - lastX) * t, lastY + (e.clientY - lastY) * t, 1);
+          emit(lastX + (x - lastX) * t, lastY + (y - lastY) * t, 1);
         }
       }
-      lastX = e.clientX;
-      lastY = e.clientY;
+      lastX = x;
+      lastY = y;
     };
-    const down = (e: PointerEvent) => emit(e.clientX, e.clientY, 12, true);
+    // mouse: pointer events. touch: touch events, which keep firing while the page scrolls.
+    const move = (e: PointerEvent) => e.pointerType === 'mouse' && trail(e.clientX, e.clientY);
+    const down = (e: PointerEvent) => e.pointerType === 'mouse' && emit(e.clientX, e.clientY, 12, true);
+    const touchStart = (e: TouchEvent) => {
+      const t = e.touches[0];
+      if (!t) return;
+      lastX = t.clientX;
+      lastY = t.clientY;
+      emit(t.clientX, t.clientY, 10, true);
+    };
+    const touchMove = (e: TouchEvent) => {
+      const t = e.touches[0];
+      if (t) trail(t.clientX, t.clientY);
+    };
 
     const drawStar = (x: number, y: number, r: number) => {
       // four-point sparkle
@@ -106,11 +120,15 @@ export default function Cursor() {
 
     window.addEventListener('pointermove', move, { passive: true });
     window.addEventListener('pointerdown', down);
+    window.addEventListener('touchstart', touchStart, { passive: true });
+    window.addEventListener('touchmove', touchMove, { passive: true });
     window.addEventListener('resize', resize);
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener('pointermove', move);
       window.removeEventListener('pointerdown', down);
+      window.removeEventListener('touchstart', touchStart);
+      window.removeEventListener('touchmove', touchMove);
       window.removeEventListener('resize', resize);
     };
   }, [enabled]);
