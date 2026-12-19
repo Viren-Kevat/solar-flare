@@ -3,10 +3,10 @@ import { gsap } from 'gsap';
 import { Sunburst } from './ui';
 
 const STATS = [
-  { value: 48, suffix: ' MW+', label: 'Solar capacity commissioned across Gujarat & Rajasthan' },
-  { value: 2600, suffix: '+', label: 'Homes, factories and institutions powered' },
-  { value: 59, suffix: 'K t', label: 'CO₂ emissions avoided every single year' },
-  { value: 98.7, suffix: '%', label: 'Average plant uptime under our O&M care', decimals: 1 },
+  { value: 8.5, suffix: ' MWp', label: 'Solar capacity commissioned across Gujarat', decimals: 1 },
+  { value: 650, suffix: '+', label: 'Rooftop and ground-mount systems generating today' },
+  { value: 8900, suffix: ' t', label: 'CO₂ avoided every year (CEA grid emission factor)' },
+  { value: 2, suffix: ' days', label: 'Typical installation time for a home rooftop system' },
 ];
 
 export default function Stats() {

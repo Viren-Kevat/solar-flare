@@ -81,8 +81,8 @@ export default function Manifesto() {
         </p>
         <div className="manifesto__foot">
           <p>
-            Founded in Ahmedabad, we are a team of electrical engineers, designers and certified installers delivering
-            turnkey solar from the first site survey to the last kilowatt-hour.
+            An Ahmedabad-based EPC company with an in-house team of electrical engineers and installers. We use
+            ALMM-listed modules, handle every DISCOM and subsidy form, and stay with you long after commissioning.
           </p>
           <p className="script manifesto__sign">Light, engineered.</p>
         </div>

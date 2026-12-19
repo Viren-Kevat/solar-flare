@@ -11,8 +11,8 @@ const SERVICES = [
     title: 'Residential Rooftop',
     icon: IconHome,
     img: '/images/rooftop-home.jpg',
-    text: 'Bills down by up to 90%. Elegant, shade-optimised systems for bungalows, villas and housing societies, with full PM Surya Ghar subsidy paperwork handled for you.',
-    points: ['1–20 kWp systems', 'Subsidy up to ₹78,000', 'Installed in 3 days'],
+    text: 'Cut your electricity bill by up to 90%. Shade-analysed systems for bungalows, row houses and housing societies, with PM Surya Ghar subsidy and net-metering applications filed for you.',
+    points: ['1–10 kWp systems', 'Subsidy up to ₹78,000', 'Installed in 1–2 days'],
     tone: 'blue',
   },
   {
@@ -20,17 +20,17 @@ const SERVICES = [
     title: 'Commercial & Industrial',
     icon: IconFactory,
     img: '/images/rooftop-commercial.jpg',
-    text: 'Turn idle factory and warehouse roofs into a profit centre. CAPEX or RESCO models, accelerated depreciation and net-metering approvals, all handled.',
-    points: ['50 kWp – 5 MWp', '3–4 year payback', 'CAPEX & RESCO'],
+    text: 'Turn idle factory, warehouse and office roofs into savings. Buy the plant outright and claim 40% accelerated depreciation, or pay only for the units you use under a RESCO agreement.',
+    points: ['50 kWp – 2 MWp', '3–4 year payback', 'CAPEX or RESCO'],
     tone: 'green',
   },
   {
     no: '03',
-    title: 'Utility-scale Solar Parks',
+    title: 'Ground-mount & Captive Plants',
     icon: IconGrid,
     img: '/images/farm-aerial.jpg',
-    text: 'Ground-mounted plants engineered with single-axis trackers, bifacial modules and SCADA monitoring for open-access and captive power buyers.',
-    points: ['1 – 50 MWp parks', 'Bifacial + trackers', 'Open access ready'],
+    text: 'Ground-mounted plants on your own land for captive or group-captive use under the Gujarat Renewable Energy Policy, with fixed-tilt or single-axis tracker structures.',
+    points: ['1 – 10 MWp plants', 'Bifacial modules', 'Captive & group captive'],
     tone: 'sun',
   },
   {
@@ -38,20 +38,20 @@ const SERVICES = [
     title: 'Storage, O&M & Monitoring',
     icon: IconBattery,
     img: '/images/installer.jpg',
-    text: 'Keep every panel at peak yield. Robotic cleaning, thermal drone audits, lithium storage add-ons and a live app that shows each unit you generate.',
-    points: ['24/7 remote monitoring', 'Thermal drone audits', 'LiFePO₄ storage'],
+    text: 'Keep every panel at peak yield with scheduled cleaning, thermal and IV-curve inspections, and remote monitoring. Add hybrid inverters with lithium batteries for backup during power cuts.',
+    points: ['5 years free maintenance', 'Remote monitoring', 'Battery backup'],
     tone: 'ink',
   },
 ];
 
-const ROTATE = ['home.', 'factory.', 'solar park.', 'ambition.'];
+const ROTATE = ['home.', 'factory.', 'farm.', 'ambition.'];
 
 /* positions (0..1) on the system-scale ruler, one per service card */
 const MARKS = [
-  { pos: 0.1, range: '1–20 kWp', label: 'Homes' },
-  { pos: 0.4, range: '50 kWp–5 MWp', label: 'Business' },
-  { pos: 0.72, range: '1–50 MWp', label: 'Solar parks' },
-  { pos: 0.95, range: '25+ years', label: 'Lifetime care' },
+  { pos: 0.1, range: '1–10 kWp', label: 'Homes' },
+  { pos: 0.4, range: '50 kWp–2 MWp', label: 'Business' },
+  { pos: 0.72, range: '1–10 MWp', label: 'Ground-mount' },
+  { pos: 0.95, range: '25 years', label: 'Lifetime care' },
 ];
 
 export default function Services() {
@@ -150,11 +150,11 @@ export default function Services() {
             <p className="services__range">
               <span>1 kW</span>
               <i />
-              <span>50 MW</span>
+              <span>10 MW</span>
             </p>
             <p className="services__intro">
-              From a single bungalow roof to a 50 MW solar park, one team owns design, procurement, installation and
-              lifetime care.
+              From a 3 kW bungalow roof to a multi-megawatt captive plant, one team handles design, procurement,
+              approvals, installation and maintenance.
             </p>
           </div>
         </div>

@@ -3,11 +3,11 @@ import { gsap } from 'gsap';
 import { SectionTag } from './ui';
 
 const PROJECTS = [
-  { title: 'Bopal Villa Rooftop', place: 'Ahmedabad', cap: '12 kWp', type: 'Residential', year: '2025', img: '/images/rooftop-home.jpg', saving: '₹1.4 L / yr' },
-  { title: 'Sanand Auto-Components Plant', place: 'Sanand GIDC', cap: '1.2 MWp', type: 'Industrial', year: '2025', img: '/images/rooftop-commercial.jpg', saving: '₹1.1 Cr / yr' },
-  { title: 'Kutch Solar Park', place: 'Kutch', cap: '25 MWp', type: 'Utility', year: '2024', img: '/images/farm-aerial.jpg', saving: '41 GWh / yr' },
-  { title: 'Vadodara Agri-Solar Field', place: 'Vadodara', cap: '3.5 MWp', type: 'Ground mount', year: '2024', img: '/images/farm-wide.jpg', saving: '5.7 GWh / yr' },
-  { title: 'Gandhinagar Campus', place: 'Gandhinagar', cap: '420 kWp', type: 'Institutional', year: '2023', img: '/images/field-panels.jpg', saving: '₹48 L / yr' },
+  { title: 'Bungalow Rooftop, Bopal', place: 'Ahmedabad', cap: '6 kWp', type: 'Residential', year: '2025', img: '/images/rooftop-home.jpg', saving: '₹62,000 / yr' },
+  { title: 'Auto-Components Unit', place: 'Sanand GIDC', cap: '750 kWp', type: 'Industrial', year: '2025', img: '/images/rooftop-commercial.jpg', saving: '₹90 L / yr' },
+  { title: 'Captive Ground-Mount Plant', place: 'Surendranagar', cap: '3 MWp', type: 'Captive', year: '2024', img: '/images/farm-aerial.jpg', saving: '4.9 GWh / yr' },
+  { title: 'Dairy Cooperative Plant', place: 'Anand', cap: '400 kWp', type: 'Ground mount', year: '2024', img: '/images/farm-wide.jpg', saving: '620 MWh / yr' },
+  { title: 'School Campus', place: 'Gandhinagar', cap: '120 kWp', type: 'Institutional', year: '2023', img: '/images/field-panels.jpg', saving: '₹13 L / yr' },
 ];
 
 export default function Projects() {
@@ -84,8 +84,8 @@ export default function Projects() {
               <span className="script text-sun projects__script">shine</span>
             </h2>
             <p>
-              From villa rooftops to desert-scale parks, every Luma Nova plant is engineered for yield, safety and decades
-              of uptime.
+              From bungalow rooftops to captive ground-mount plants, every Luma Nova system is engineered for yield, safety
+              and decades of uptime.
             </p>
             <span className="projects__hint">
               Scroll <i />
@@ -123,7 +123,7 @@ export default function Projects() {
           ))}
           <div className="projects__end">
             <p className="display display--light">
-              48 MW
+              8.5 MWp
               <br />
               <span className="text-sun">and counting.</span>
             </p>

@@ -69,8 +69,8 @@ export default function Contact() {
             </span>
           </h2>
           <p>
-            Book a free site survey. An engineer will call you within 24 hours with a design, a fixed quote and your exact
-            subsidy amount.
+            Book a free site survey. An engineer will call within 24 hours to schedule a visit, then share a design, a fixed
+            quote and your exact subsidy amount.
           </p>
           <ul className="contact__direct">
             <li>

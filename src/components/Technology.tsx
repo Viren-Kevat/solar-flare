@@ -10,26 +10,26 @@ const STEPS = [
   {
     k: 'Sunlight arrives',
     title: 'Photons hit the glass',
-    text: 'Every second, the sun delivers ~1,000 W/m² to a Gujarat rooftop. Our anti-reflective glass lets more than 94% of it through.',
+    text: 'At midday a Gujarat rooftop receives up to ~1,000 W/m² of sunlight. Anti-reflective module glass lets around 94% of it through to the cells.',
     stat: '1,000 W/m²',
   },
   {
     k: 'Engineered layers',
     title: 'Six layers, zero compromise',
-    text: 'Tier-1 modules laminated from tempered glass, EVA, mono PERC cells and a triple-layer backsheet, framed in anodised aluminium for 25+ years outdoors.',
+    text: 'ALMM-listed modules, laminated from tempered glass, EVA, silicon cells and a backsheet in an anodised aluminium frame. Tested to IEC 61215 and 61730 for decades outdoors.',
     stat: '6 layers',
   },
   {
     k: 'Photovoltaic effect',
     title: 'Cells turn light into current',
-    text: 'Silicon cells free electrons the moment light lands. Busbars collect the current, and our module choice targets 22%+ conversion efficiency.',
-    stat: '22.8% eff.',
+    text: 'Mono PERC and TOPCon cells convert 21–22.5% of the light that reaches them into DC electricity, collected by fine busbars across every cell.',
+    stat: '22.5% eff.',
   },
   {
     k: 'Power flows home',
     title: 'From roof to plug to grid',
-    text: 'Smart inverters convert DC to AC for your home. Surplus units flow to the grid through net metering and come back as credit on your bill.',
-    stat: '₹0 bills',
+    text: 'A grid-tied inverter converts DC to AC for your home. Surplus units flow to the grid through a bi-directional net meter and are credited against your bill.',
+    stat: '−90% bill',
   },
 ];
 

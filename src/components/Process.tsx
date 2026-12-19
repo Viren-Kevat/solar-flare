@@ -8,25 +8,25 @@ const STEPS = [
     icon: IconDrone,
     title: 'Free site survey',
     time: 'Day 1',
-    text: 'Drone mapping and shade analysis of your roof, plus a load study of your last 12 electricity bills.',
+    text: 'An engineer visits to measure your roof, check structure and shading, and study your last 12 months of electricity bills.',
   },
   {
     icon: IconRuler,
-    title: 'Custom 3D design',
-    time: 'Day 2–4',
-    text: 'Our engineers simulate hourly yield for your exact location, then lock in a fixed, transparent quote.',
+    title: 'Design & fixed quote',
+    time: 'Day 2–3',
+    text: 'You get a panel layout, a generation estimate for your exact location and an itemised quote with module and inverter brands named.',
   },
   {
     icon: IconWrench,
-    title: 'Install & commission',
-    time: 'Day 10–14',
-    text: 'Certified crews install in as little as 3 days. We handle DISCOM approvals, net-meter and subsidy filing.',
+    title: 'Approvals & installation',
+    time: 'Week 1–3',
+    text: 'We file your DISCOM net-metering and PM Surya Ghar applications. Once approved, our in-house crew installs in 1–2 days.',
   },
   {
     icon: IconChart,
-    title: 'Monitor for 25 years',
-    time: 'Forever',
-    text: 'Track every unit live in the Luma app. Proactive cleaning, health checks and a 25-year performance promise.',
+    title: 'Net meter & aftercare',
+    time: 'Week 3–6',
+    text: 'The DISCOM inspects and fits a bi-directional meter, and the subsidy is credited to your bank account. Then 5 years of free maintenance.',
   },
 ];
 
@@ -75,13 +75,13 @@ export default function Process() {
             <SplitWords text="free power." className="text-blue" />
           </h2>
           <p>
-            No jargon, no surprise costs. One project manager, one fixed price, and a system that starts paying you back
-            from the very first sunrise.
+            No jargon, no surprise costs. One project manager, one fixed price, and every government form handled by
+            us, from application to subsidy credit.
           </p>
           <figure className="process__photo" data-cursor="Our crew">
             <img src="/images/installer.jpg" alt="Luma Nova installer mounting a solar module" loading="lazy" />
             <figcaption>
-              <strong>120+</strong> certified installers
+              <strong>35+</strong> in-house engineers & technicians
             </figcaption>
           </figure>
         </div>

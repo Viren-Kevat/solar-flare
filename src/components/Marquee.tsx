@@ -2,8 +2,8 @@ import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-const ROW_A = ['Rooftop Solar', 'Solar Parks', 'Net Metering', 'Turnkey EPC', 'PM Surya Ghar Subsidy'];
-const ROW_B = ['Battery Storage', 'O&M · 24/7 Monitoring', 'Open Access', 'Carports', 'Zero Down-Payment'];
+const ROW_A = ['Rooftop Solar', 'Ground-Mount Plants', 'Net Metering', 'Turnkey EPC', 'PM Surya Ghar Subsidy'];
+const ROW_B = ['Hybrid & Battery Backup', 'O&M Contracts', 'Captive Solar', 'Solar Carports', 'Easy EMI Options'];
 
 function Row({ items, dir, className }: { items: string[]; dir: 1 | -1; className: string }) {
   const track = useRef<HTMLDivElement>(null);

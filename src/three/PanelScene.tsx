@@ -24,10 +24,10 @@ type Layer = { key: string; label: string; spec: string; z: number; offset: numb
 const LAYERS: Layer[] = [
   { key: 'glass', label: 'Tempered glass', spec: '3.2 mm · anti-reflective', z: 0.05, offset: 2 },
   { key: 'eva1', label: 'EVA encapsulant', spec: 'UV-stable bonding', z: 0.03, offset: 1 },
-  { key: 'cells', label: 'Mono PERC cells', spec: '22.8% efficiency', z: 0.0, offset: 0 },
+  { key: 'cells', label: 'PERC / TOPCon cells', spec: '21–22.5% efficiency', z: 0.0, offset: 0 },
   { key: 'eva2', label: 'EVA encapsulant', spec: 'moisture barrier', z: -0.03, offset: -1 },
-  { key: 'back', label: 'Backsheet', spec: 'triple-layer insulation', z: -0.05, offset: -2 },
-  { key: 'frame', label: 'Aluminium frame', spec: 'anodised · 35 mm', z: -0.06, offset: -3 },
+  { key: 'back', label: 'Backsheet', spec: 'electrical insulation', z: -0.05, offset: -2 },
+  { key: 'frame', label: 'Aluminium frame', spec: 'anodised · 30–35 mm', z: -0.06, offset: -3 },
 ];
 
 function LayerLabel({ layer, opacity }: { layer: Layer; opacity: { current: number } }) {

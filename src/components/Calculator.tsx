@@ -7,12 +7,12 @@ import { scrollToTarget } from '../hooks/useSmoothScroll';
 type Mode = 'home' | 'business';
 
 const CFG = {
-  home: { tariff: 8, costPerKw: 55000, min: 1000, max: 25000, step: 500, def: 4500 },
-  business: { tariff: 9.5, costPerKw: 42000, min: 20000, max: 1000000, step: 10000, def: 150000 },
+  home: { tariff: 7.5, costPerKw: 55000, min: 1000, max: 20000, step: 500, def: 3500 },
+  business: { tariff: 8.5, costPerKw: 40000, min: 20000, max: 1000000, step: 10000, def: 150000 },
 } as const;
 
-const SUN_HOURS = 4.3; // average peak sun hours in Gujarat
-const GRID_CO2 = 0.82; // kg CO2 per kWh (Indian grid)
+const YIELD = 4; // units (kWh) per kWp per day, ≈1,460 units/kWp/year in Gujarat
+const GRID_CO2 = 0.72; // kg CO2 per kWh, CEA grid emission factor
 
 function subsidy(kw: number) {
   // PM Surya Ghar: ₹30k/kW for first 2 kW, ₹18k for the 3rd kW, capped at ₹78k
@@ -44,12 +44,13 @@ export default function Calculator() {
 
   const r = useMemo(() => {
     const units = bill / cfg.tariff; // monthly kWh
-    const kwRaw = units / (SUN_HOURS * 30);
-    const kw = Math.max(1, Math.round(kwRaw * 2) / 2);
+    const kwRaw = units / (YIELD * 30);
+    // homes: subsidy covers up to 10 kW; round to the nearest 0.5 kW
+    const kw = Math.min(mode === 'home' ? 10 : Infinity, Math.max(1, Math.round(kwRaw * 2) / 2));
     const gross = kw * cfg.costPerKw;
     const sub = mode === 'home' ? subsidy(kw) : 0;
     const net = gross - sub;
-    const yearlyGen = kw * SUN_HOURS * 365 * 0.85;
+    const yearlyGen = kw * YIELD * 365;
     const yearlySave = Math.min(yearlyGen * cfg.tariff, bill * 12 * 0.95);
     const payback = net / yearlySave;
     // 25-year savings with 0.5%/yr degradation and 3%/yr tariff escalation
@@ -182,8 +183,9 @@ export default function Calculator() {
               )}
             </ul>
             <p className="calc__note">
-              Indicative estimate · ₹{cfg.tariff}/unit · {SUN_HOURS} peak sun hours · 3% tariff escalation. Your engineer will
-              confirm exact numbers after a free site survey.
+              Indicative estimate · ₹{cfg.tariff}/unit · ~1,460 units per kWp per year · 0.5%/yr module degradation · 3%/yr
+              tariff rise{mode === 'business' ? ' · excludes 40% accelerated depreciation benefit' : ''}. Your engineer will confirm
+              exact numbers after a free site survey.
             </p>
           </div>
 

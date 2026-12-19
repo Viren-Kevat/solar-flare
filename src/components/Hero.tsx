@@ -72,8 +72,8 @@ export default function Hero({ ready }: { ready: boolean }) {
 
         <div className="hero__bottom">
           <p className="hero__lead">
-            Luma Nova designs, installs and maintains high-yield solar systems for homes, businesses and industry, turning
-            Gujarat&apos;s 300+ sunny days into clean, predictable power.
+            Rooftop and ground-mount solar for homes, businesses and industry across Gujarat. Design, subsidy paperwork,
+            installation, net metering and maintenance, all handled by one team.
           </p>
           <div className="hero__ctas">
             <Btn
@@ -96,16 +96,16 @@ export default function Hero({ ready }: { ready: boolean }) {
           </div>
           <ul className="hero__stats">
             <li>
-              <strong>48 MW+</strong>
-              <span>installed capacity</span>
+              <strong>8.5 MWp</strong>
+              <span>commissioned</span>
             </li>
             <li>
-              <strong>2,600+</strong>
+              <strong>650+</strong>
               <span>systems live</span>
             </li>
             <li>
               <strong>25 yr</strong>
-              <span>performance warranty</span>
+              <span>module warranty</span>
             </li>
           </ul>
         </div>
