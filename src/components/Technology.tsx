@@ -1,0 +1,117 @@
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { gsap } from 'gsap';
+import { motion } from '../three/store';
+import { useInView } from '../hooks/useInView';
+import { SectionTag } from './ui';
+
+const PanelScene = lazy(() => import('../three/PanelScene'));
+
+const STEPS = [
+  {
+    k: 'Sunlight arrives',
+    title: 'Photons hit the glass',
+    text: 'Every second, the sun delivers ~1,000 W/m² to a Gujarat rooftop. Our anti-reflective glass lets more than 94% of it through.',
+    stat: '1,000 W/m²',
+  },
+  {
+    k: 'Engineered layers',
+    title: 'Six layers, zero compromise',
+    text: 'Tier-1 modules laminated from tempered glass, EVA, mono PERC cells and a triple-layer backsheet, framed in anodised aluminium for 25+ years outdoors.',
+    stat: '6 layers',
+  },
+  {
+    k: 'Photovoltaic effect',
+    title: 'Cells turn light into current',
+    text: 'Silicon cells free electrons the moment light lands. Busbars collect the current, and our module choice targets 22%+ conversion efficiency.',
+    stat: '22.8% eff.',
+  },
+  {
+    k: 'Power flows home',
+    title: 'From roof to plug to grid',
+    text: 'Smart inverters convert DC to AC for your home. Surplus units flow to the grid through net metering and come back as credit on your bill.',
+    stat: '₹0 bills',
+  },
+];
+
+export default function Technology() {
+  const root = useRef<HTMLElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const inView = useInView(stage, '100px');
+  const [step, setStep] = useState(0);
+  const bar = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.to(motion, {
+        panel: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: root.current,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.6,
+          onUpdate: (self) => {
+            const s = Math.min(STEPS.length - 1, Math.floor(self.progress * STEPS.length));
+            setStep(s);
+            if (bar.current) bar.current.style.transform = `scaleY(${self.progress})`;
+          },
+        },
+      });
+      gsap.fromTo(
+        '.tech__heading > *',
+        { opacity: 0, y: 40 },
+        { opacity: 1, y: 0, stagger: 0.1, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: root.current, start: 'top 60%' } },
+      );
+    }, root);
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section id="technology" className="tech" ref={root}>
+      <div className="tech__sticky" ref={stage}>
+        <div className="tech__canvas">
+          <Suspense fallback={null}>
+            <PanelScene active={inView} />
+          </Suspense>
+        </div>
+        <div className="tech__overlay container">
+          <div className="tech__heading">
+            <SectionTag index="03" light>
+              Technology
+            </SectionTag>
+            <h2 className="display display--light">
+              From photon <br />
+              <span className="text-sun">to power.</span>
+            </h2>
+          </div>
+
+          <div className="tech__steps">
+            <div className="tech__progress">
+              <span ref={bar} />
+            </div>
+            <ol>
+              {STEPS.map((s, i) => (
+                <li key={s.k} className={`tech__step ${i === step ? 'is-active' : ''} ${i < step ? 'is-done' : ''}`}>
+                  <span className="tech__step-k">
+                    0{i + 1} · {s.k}
+                  </span>
+                  <div className="tech__step-body">
+                    <h3>{s.title}</h3>
+                    <p>{s.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div className="tech__stat" aria-live="polite">
+            <span key={step} className="tech__stat-val">
+              {STEPS[step].stat}
+            </span>
+            <span className="tech__stat-k">{STEPS[step].k}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
