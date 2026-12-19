@@ -102,6 +102,9 @@ function Rig() {
   const group = useRef<THREE.Group>(null);
   const bright = useRef(1);
   const { camera, size } = useThree();
+  // mobile: park the sun in the clear stage above the copy (see .hero__content padding on ≤767px)
+  // and scale the group so the sun fits that stage, instead of sitting behind the headline
+  const fit = useRef({ key: '', y: 1.6, scale: 1 });
   useFrame((_, dt) => {
     // decay touch-driven spin and tap flare
     motion.spin *= Math.exp(-dt * 1.4);
@@ -115,9 +118,23 @@ function Rig() {
     camera.position.x = damp(camera.position.x, motion.mouseX * 0.6, 3, dt);
     camera.position.y = damp(camera.position.y, -motion.mouseY * 0.4 + p * 1.2, 3, dt);
     camera.lookAt(0, p * 0.6, 0);
+    const key = `${size.width}x${size.height}`;
+    if (mobile && fit.current.key !== key) {
+      const eyebrow = document.querySelector<HTMLElement>('.hero__eyebrow');
+      const navH = 72;
+      const stageBottom = eyebrow ? eyebrow.offsetTop : size.height * 0.45;
+      const usable = Math.max(160, stageBottom - navH);
+      const centerPx = navH + usable / 2;
+      const halfH = baseZ * Math.tan(THREE.MathUtils.degToRad(20)); // fov 40
+      const pxPerUnit = size.height / (2 * halfH);
+      const sunPx = Math.min(size.width * 0.24, usable * 0.28);
+      fit.current = { key, y: halfH * (1 - (2 * centerPx) / size.height), scale: sunPx / 1.15 / pxPerUnit };
+    }
     if (group.current) {
       const targetX = mobile ? 0 : 2.6;
-      const targetY = mobile ? 1.6 : 0.2;
+      const targetY = mobile ? fit.current.y : 0.2;
+      const s = mobile ? fit.current.scale : 1;
+      group.current.scale.setScalar(damp(group.current.scale.x, s, 4, dt));
       group.current.position.x = damp(group.current.position.x, targetX, 3, dt);
       const y = THREE.MathUtils.lerp(-7, targetY + p * 1.5, motion.intro);
       group.current.position.y = damp(group.current.position.y, y, 3, dt);

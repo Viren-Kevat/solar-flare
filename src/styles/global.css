@@ -2825,6 +2825,28 @@ html.is-scroll-locked body {
   }
 }
 
+/* phones: the 3D gets its own clear stage above the copy so the sun is easy to tap */
+@media (max-width: 767px) {
+  .hero {
+    --hero-stage: clamp(300px, 50svh, 440px);
+    height: auto;
+    min-height: 100svh;
+  }
+  .hero__content {
+    height: auto;
+    justify-content: flex-start;
+    padding-top: var(--hero-stage);
+  }
+  .hero .hero__shade {
+    background: linear-gradient(
+      0deg,
+      rgba(2, 10, 24, 0.95) 0%,
+      rgba(2, 10, 24, 0.75) calc(100% - var(--hero-stage) - 40px),
+      transparent calc(100% - var(--hero-stage) + 50px)
+    );
+  }
+}
+
 @media (max-width: 900px) {
   .nav .btn--sun {
     display: none;
