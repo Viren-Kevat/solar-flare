@@ -2,6 +2,7 @@ import { MutableRefObject, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { burstFragment, glowFragment, planeVertex, sunFragment, sunVertex } from './shaders';
+import { lowPower } from './store';
 
 type Props = {
   /** 0 = dim ember, 1 = full brightness, >1 = flare. Defaults to 1. */
@@ -56,7 +57,7 @@ export default function Sun({ bright, light = true, onTap }: Props) {
         </mesh>
       )}
       <mesh>
-        <sphereGeometry args={[1.15, 96, 96]} />
+        <sphereGeometry args={lowPower() ? [1.15, 48, 48] : [1.15, 96, 96]} />
         <shaderMaterial uniforms={u.sun} vertexShader={sunVertex} fragmentShader={sunFragment} />
       </mesh>
       <group ref={billboard}>

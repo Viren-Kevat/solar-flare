@@ -61,10 +61,19 @@ export default function Projects() {
     // 3D tilt: each card turns towards the viewport centre as it travels (desktop scroll or mobile swipe)
     const frames = gsap.utils.toArray<HTMLElement>('.proj-card__media', root.current);
     let visible = false;
-    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
+    let queued = false;
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible) schedule();
+    });
     if (root.current) io.observe(root.current);
+    const schedule = () => {
+      if (!visible || queued) return;
+      queued = true;
+      requestAnimationFrame(tilt);
+    };
     const tilt = () => {
-      if (!visible) return;
+      queued = false;
       const vw = window.innerWidth;
       frames.forEach((f) => {
         const r = f.getBoundingClientRect();
@@ -72,7 +81,10 @@ export default function Projects() {
         f.style.transform = `perspective(1000px) rotateY(${(-d * 16).toFixed(2)}deg) scale(${(1 - Math.abs(d) * 0.06).toFixed(3)}) skewY(var(--skew, 0deg))`;
       });
     };
-    gsap.ticker.add(tilt);
+    const trackEl = track.current;
+    window.addEventListener('scroll', schedule, { passive: true });
+    trackEl?.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
@@ -82,7 +94,9 @@ export default function Projects() {
       );
     }, root);
     return () => {
-      gsap.ticker.remove(tilt);
+      window.removeEventListener('scroll', schedule);
+      trackEl?.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
       io.disconnect();
       mm.revert();
       ctx.revert();

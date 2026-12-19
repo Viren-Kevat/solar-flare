@@ -118,10 +118,6 @@ export default function Technology() {
             </ol>
           </div>
 
-          <p className="tech__hint touch-hint" aria-hidden="true">
-            <span className="touch-hint__dot" /> Drag to rotate
-          </p>
-
           <div className="tech__stat" aria-live="polite">
             <span key={step} className="tech__stat-val">
               {STEPS[step].stat}

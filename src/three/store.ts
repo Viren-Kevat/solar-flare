@@ -23,3 +23,7 @@ if (typeof window !== 'undefined') {
 }
 
 export const isMobile = () => typeof window !== 'undefined' && window.innerWidth < 768;
+
+/** Phones and tablets: skip post-processing, lower pixel density and geometry detail. */
+export const lowPower = () =>
+  typeof window !== 'undefined' && (window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 900);

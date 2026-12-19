@@ -3,7 +3,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Environment, Html, Lightformer } from '@react-three/drei';
 import { Bloom, EffectComposer } from '@react-three/postprocessing';
 import * as THREE from 'three';
-import { motion, isMobile } from './store';
+import { motion, lowPower } from './store';
 import { flowFragment, planeVertex } from './shaders';
 import { useCellMaterial } from './SolarPanelMesh';
 
@@ -239,10 +239,11 @@ function CameraRig() {
 }
 
 export default function PanelScene({ active }: { active: boolean }) {
+  const low = lowPower();
   return (
     <Canvas
       frameloop={active ? 'always' : 'never'}
-      dpr={[1, isMobile() ? 1.5 : 1.75]}
+      dpr={[1, low ? 1.25 : 1.75]}
       camera={{ position: [-1.4, 0.9, 7.2], fov: 35 }}
       gl={{ antialias: false, alpha: false }}
     >
@@ -258,12 +259,14 @@ export default function PanelScene({ active }: { active: boolean }) {
       <CameraRig />
       <group position={[0, 0.2, 0]}>
         <Module />
-        <PhotonRain count={isMobile() ? 40 : 80} />
+        <PhotonRain count={low ? 36 : 80} />
         <EnergyFlow />
       </group>
-      <EffectComposer multisampling={0}>
-        <Bloom mipmapBlur intensity={0.8} luminanceThreshold={0.75} luminanceSmoothing={0.2} />
-      </EffectComposer>
+      {!low && (
+        <EffectComposer multisampling={0}>
+          <Bloom mipmapBlur intensity={0.8} luminanceThreshold={0.75} luminanceSmoothing={0.2} />
+        </EffectComposer>
+      )}
     </Canvas>
   );
 }

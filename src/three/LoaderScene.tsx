@@ -4,7 +4,7 @@ import { Stars } from '@react-three/drei';
 import { Bloom, EffectComposer } from '@react-three/postprocessing';
 import * as THREE from 'three';
 import Sun from './Sun';
-import { motion } from './store';
+import { motion, lowPower } from './store';
 
 type Refs = { bright: MutableRefObject<number>; zoom: MutableRefObject<number> };
 
@@ -21,15 +21,18 @@ function Rig({ zoom }: { zoom: MutableRefObject<number> }) {
 }
 
 export default function LoaderScene({ bright, zoom }: Refs) {
+  const low = lowPower();
   return (
-    <Canvas dpr={[1, 1.5]} camera={{ position: [0, 0, 15], fov: 40 }} gl={{ antialias: false, alpha: false }}>
+    <Canvas dpr={[1, low ? 1.25 : 1.5]} camera={{ position: [0, 0, 15], fov: 40 }} gl={{ antialias: false, alpha: false }}>
       <color attach="background" args={['#020a18']} />
-      <Stars radius={50} depth={30} count={1500} factor={2.6} saturation={0} fade speed={0.4} />
+      <Stars radius={50} depth={30} count={low ? 600 : 1500} factor={2.6} saturation={0} fade speed={0.4} />
       <Rig zoom={zoom} />
       <Sun bright={bright} light={false} />
-      <EffectComposer multisampling={0}>
-        <Bloom mipmapBlur intensity={1.2} luminanceThreshold={0.5} luminanceSmoothing={0.25} />
-      </EffectComposer>
+      {!low && (
+        <EffectComposer multisampling={0}>
+          <Bloom mipmapBlur intensity={1.2} luminanceThreshold={0.5} luminanceSmoothing={0.25} />
+        </EffectComposer>
+      )}
     </Canvas>
   );
 }

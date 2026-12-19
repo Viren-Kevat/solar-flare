@@ -3,7 +3,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Stars } from '@react-three/drei';
 import { Bloom, EffectComposer, Vignette } from '@react-three/postprocessing';
 import * as THREE from 'three';
-import { motion, isMobile } from './store';
+import { motion, lowPower } from './store';
 import { photonFragment, photonVertex } from './shaders';
 import SolarPanelMesh from './SolarPanelMesh';
 import Sun from './Sun';
@@ -135,16 +135,17 @@ function Rig() {
         }}
       />
       <PanelRing />
-      <Photons count={isMobile() ? 500 : 1400} />
+      <Photons count={lowPower() ? 320 : 1400} />
     </group>
   );
 }
 
 export default function HeroScene({ active }: { active: boolean }) {
+  const low = lowPower();
   return (
     <Canvas
       frameloop={active ? 'always' : 'never'}
-      dpr={[1, isMobile() ? 1.5 : 1.75]}
+      dpr={[1, low ? 1.25 : 1.75]}
       camera={{ position: [0, 0, 10], fov: 40 }}
       gl={{ antialias: false, powerPreference: 'high-performance', alpha: false }}
     >
@@ -152,12 +153,14 @@ export default function HeroScene({ active }: { active: boolean }) {
       <fog attach="fog" args={['#020a18', 14, 34]} />
       <ambientLight intensity={0.35} color="#7fb6ff" />
       <directionalLight position={[-6, 4, 6]} intensity={0.6} color="#9ccfff" />
-      <Stars radius={60} depth={40} count={2500} factor={3} saturation={0} fade speed={0.6} />
+      <Stars radius={60} depth={40} count={low ? 900 : 2500} factor={3} saturation={0} fade speed={0.6} />
       <Rig />
-      <EffectComposer multisampling={0}>
-        <Bloom mipmapBlur intensity={1.05} luminanceThreshold={0.55} luminanceSmoothing={0.2} />
-        <Vignette eskil={false} offset={0.25} darkness={0.75} />
-      </EffectComposer>
+      {!low && (
+        <EffectComposer multisampling={0}>
+          <Bloom mipmapBlur intensity={1.05} luminanceThreshold={0.55} luminanceSmoothing={0.2} />
+          <Vignette eskil={false} offset={0.25} darkness={0.75} />
+        </EffectComposer>
+      )}
     </Canvas>
   );
 }

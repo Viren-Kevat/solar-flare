@@ -117,10 +117,6 @@ export default function RoofDesigner() {
               <RoofScene filled={filled} onToggle={toggle} hour={hourRef} yaw={yaw} active={inView} />
             </Suspense>
 
-            <p className="roof__hint touch-hint" aria-hidden="true">
-              <span className="touch-hint__dot" /> Tap slots · drag to orbit
-            </p>
-
             {stats.shadedNow > 0 && (
               <p className="roof__alert" role="status">
                 {stats.shadedNow} panel{stats.shadedNow > 1 ? 's' : ''} in tree shade right now

@@ -116,7 +116,6 @@ export default function Services() {
         gsap.to(card.querySelector('.svc-card__inner'), {
           scale: 0.9,
           opacity: 0.35,
-          filter: 'blur(2px)',
           ease: 'none',
           scrollTrigger: { trigger: cards[i + 1], start: 'top bottom', end: 'top 12%', scrub: true },
         });

@@ -8,10 +8,29 @@ import { haptic } from '../hooks/haptic';
 export function Logo({ tone = 'light' }: { tone?: 'light' | 'dark' | 'blue' }) {
   const mark = tone === 'blue' ? '/images/ln-mark-white.png' : '/images/ln-mark.png';
   const word = tone === 'light' ? '/images/ln-wordmark.png' : '/images/ln-wordmark-white.png';
+  if (tone !== 'dark')
+    return (
+      <span className="logo">
+        <img src={mark} alt="" className="logo__mark" width={239} height={246} />
+        <img src={word} alt="Luma Nova Solar Energy" className="logo__word" width={981} height={178} />
+      </span>
+    );
+  // dark: on small screens swap to the double-tone mark (white L reads on navy) and the name-only
+  // wordmark, since the "SOLAR ENERGY" line becomes an unreadable smudge at nav size
   return (
-    <span className="logo">
-      <img src={mark} alt="" className="logo__mark" width={239} height={246} />
-      <img src={word} alt="Luma Nova Solar Energy" className="logo__word" width={981} height={178} />
+    <span className="logo logo--responsive">
+      <img src={mark} alt="" className="logo__mark logo__lg" width={239} height={246} />
+      <img src="/images/ln-mark-white.png" alt="" className="logo__mark logo__sm" width={239} height={246} />
+      <span className="logo__lockup logo__lg">
+        <img src="/images/ln-name-white.png" alt="Luma Nova" className="logo__name" width={981} height={106} />
+        {/* live text instead of the artwork's hairline subline, spread to the name's exact width */}
+        <span className="logo__sub" aria-label="Solar Energy">
+          {'SOLAR ENERGY'.split('').map((c, i) => (
+            <span key={i} aria-hidden="true">{c === ' ' ? '\u00a0' : c}</span>
+          ))}
+        </span>
+      </span>
+      <img src="/images/ln-name-white.png" alt="Luma Nova" className="logo__name logo__sm" width={981} height={106} />
     </span>
   );
 }

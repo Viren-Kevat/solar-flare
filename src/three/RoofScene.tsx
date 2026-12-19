@@ -18,7 +18,7 @@ import {
   isShaded,
   sunDirection,
 } from './roofModel';
-import { isMobile } from './store';
+import { lowPower } from './store';
 
 const { damp, lerp } = THREE.MathUtils;
 
@@ -64,7 +64,7 @@ function SunRig({ hour }: { hour: MutableRefObject<number> }) {
       <directionalLight
         ref={light}
         castShadow
-        shadow-mapSize={[1024, 1024]}
+        shadow-mapSize={lowPower() ? [512, 512] : [1024, 1024]}
         shadow-camera-left={-7}
         shadow-camera-right={7}
         shadow-camera-top={7}
@@ -256,14 +256,14 @@ function CameraRig({ yaw }: { yaw: MutableRefObject<number> }) {
 }
 
 export default function RoofScene({ filled, onToggle, hour, yaw, active }: Props) {
-  const mobile = isMobile();
+  const low = lowPower();
   return (
     <Canvas
       shadows
       frameloop={active ? 'always' : 'never'}
-      dpr={[1, mobile ? 1.5 : 1.75]}
+      dpr={[1, low ? 1.25 : 1.75]}
       camera={{ position: [6, 5, 11], fov: 32 }}
-      gl={{ antialias: true, alpha: false }}
+      gl={{ antialias: !low, alpha: false }}
     >
       <color attach="background" args={['#0b2b57']} />
       <ambientLight intensity={0.45} color="#9cc4ff" />
@@ -278,9 +278,11 @@ export default function RoofScene({ filled, onToggle, hour, yaw, active }: Props
           <PanelSlot key={s.i} index={s.i} filled={filled[s.i]} onToggle={onToggle} hour={hour} />
         ))}
       </group>
-      <EffectComposer multisampling={0}>
-        <Bloom mipmapBlur intensity={0.7} luminanceThreshold={0.8} luminanceSmoothing={0.2} />
-      </EffectComposer>
+      {!low && (
+        <EffectComposer multisampling={0}>
+          <Bloom mipmapBlur intensity={0.7} luminanceThreshold={0.8} luminanceSmoothing={0.2} />
+        </EffectComposer>
+      )}
     </Canvas>
   );
 }

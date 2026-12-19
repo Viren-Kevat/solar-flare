@@ -17,7 +17,9 @@ export default function Cursor() {
 
     const cv = canvas.current;
     const ctx = cv.getContext('2d')!;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const touch = window.matchMedia('(pointer: coarse)').matches;
+    const dpr = Math.min(window.devicePixelRatio || 1, touch ? 1.5 : 2);
+    const maxParticles = touch ? 90 : 240;
     const resize = () => {
       cv.width = window.innerWidth * dpr;
       cv.height = window.innerHeight * dpr;
@@ -29,7 +31,15 @@ export default function Cursor() {
     let lastX = -1;
     let lastY = -1;
     let raf = 0;
+    let running = false;
     let prev = performance.now();
+    // the loop sleeps when no sparkles are alive, so an idle page costs nothing
+    const wake = () => {
+      if (running) return;
+      running = true;
+      prev = performance.now();
+      raf = requestAnimationFrame(loop);
+    };
 
     const emit = (x: number, y: number, n: number, burst = false) => {
       for (let i = 0; i < n; i++) {
@@ -46,13 +56,14 @@ export default function Cursor() {
           c: COLORS[(Math.random() * COLORS.length) | 0],
         });
       }
-      if (particles.length > 240) particles.splice(0, particles.length - 240);
+      if (particles.length > maxParticles) particles.splice(0, particles.length - maxParticles);
+      wake();
     };
 
     const trail = (x: number, y: number) => {
       if (lastX >= 0) {
         const d = Math.hypot(x - lastX, y - lastY);
-        const n = Math.min(4, Math.floor(d / 8));
+        const n = Math.min(touch ? 2 : 4, Math.floor(d / (touch ? 14 : 8)));
         for (let i = 0; i < n; i++) {
           const t = (i + 1) / (n + 1);
           emit(lastX + (x - lastX) * t, lastY + (y - lastY) * t, 1);
@@ -87,7 +98,7 @@ export default function Cursor() {
       ctx.fill();
     };
 
-    const loop = (now: number) => {
+    function loop(now: number) {
       const dt = Math.min(48, now - prev);
       prev = now;
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
@@ -114,9 +125,9 @@ export default function Cursor() {
         }
       }
       ctx.globalAlpha = 1;
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
+      if (particles.length) raf = requestAnimationFrame(loop);
+      else running = false;
+    }
 
     window.addEventListener('pointermove', move, { passive: true });
     window.addEventListener('pointerdown', down);

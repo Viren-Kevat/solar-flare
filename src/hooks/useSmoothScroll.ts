@@ -20,6 +20,15 @@ export function scrollToTarget(target: string | number) {
   else document.querySelector(target)?.scrollIntoView({ behavior: 'smooth' });
 }
 
+/** Freeze / release page scrolling (e.g. while the mobile menu is open). */
+export function setScrollLocked(locked: boolean) {
+  if (lenis) {
+    if (locked) lenis.stop();
+    else lenis.start();
+  }
+  document.documentElement.classList.toggle('is-scroll-locked', locked);
+}
+
 export function useSmoothScroll(enabled: boolean) {
   useEffect(() => {
     const instance = new Lenis({

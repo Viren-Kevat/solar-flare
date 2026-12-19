@@ -50,7 +50,7 @@ export default function Hero({ ready }: { ready: boolean }) {
         .fromTo('.hero__line .sw__i', { yPercent: 115 }, { yPercent: 0, duration: 1.4, stagger: 0.08 }, 0.35)
         .fromTo('.hero__script', { opacity: 0, x: -30, rotate: -6 }, { opacity: 1, x: 0, rotate: -6, duration: 1.4 }, 0.9)
         .fromTo('.hero__bottom > *', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1.2, stagger: 0.1 }, 1)
-        .fromTo('.hero__scroll, .hero__hint', { opacity: 0 }, { opacity: 1, duration: 1 }, 1.5);
+        .fromTo('.hero__scroll', { opacity: 0 }, { opacity: 1, duration: 1 }, 1.5);
     }, root);
     return () => ctx.revert();
   }, [ready]);
@@ -123,10 +123,6 @@ export default function Hero({ ready }: { ready: boolean }) {
           </ul>
         </div>
       </div>
-
-      <p className="hero__hint touch-hint" aria-hidden="true">
-        <span className="touch-hint__dot" /> Drag to spin · Tap the sun
-      </p>
 
       <div className="hero__scroll" aria-hidden="true">
         <span>Scroll to explore</span>
